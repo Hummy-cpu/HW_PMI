@@ -1,0 +1,59 @@
+#include <iostream>
+#include <vector>
+
+std::vector<int> From2d_to1d(const std::vector<std::vector<int>>& matrix, int m, int n) {
+    std::vector<int> vec;
+    for (int i = 0; i < m; ++i) {
+        for (int j = 0; j < n; ++j) {
+            int k = i * n + j;
+            vec.push_back(matrix[i][j]);
+        }
+    }
+    return vec;
+}
+std::vector<std::vector<int>> From1d_to2d(const std::vector<int>& vec, int m, int n) {
+    std::vector<std::vector<int>> matrix;
+    std::vector<int> row;
+
+    for (int k = 0; k < m * n; ++k) {
+        int i = k / n;
+        int j = k % n;
+
+        row.push_back(vec[k]);
+
+        if (j == n - 1) {
+            matrix.push_back(row);
+            row.clear();
+        }
+    }
+    return matrix;
+}
+
+int main() {
+    int m, n;
+    std::cin >> m >> n;
+    std::vector<std::vector<int>> matrix;
+    for (int i = 0; i < m; ++i) {
+        std::vector<int> row;
+        for (int j = 0; j < n; ++j) {
+            int val;
+            std::cin >> val;
+            row.push_back(val);
+        }
+        matrix.push_back(row);
+    }
+    std::vector<int> vec = From2d_to1d(matrix, m, n);
+    std::cout << "vec:\n";
+    for (int x : vec) {
+        std::cout << x << " ";
+    }
+    std::cout << "\n";
+    std::vector<std::vector<int>> new_matrix = From1d_to2d(vec, m, n);
+    std::cout << "matrix:\n";
+    for (const auto& row : new_matrix) {
+        for (int x : row) {
+            std::cout << x << " ";
+        }
+        std::cout << "\n";
+    }
+}

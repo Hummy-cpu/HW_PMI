@@ -1,32 +1,42 @@
 #include <iostream>
 #include <vector>
+#include <cstdio>
 
 int main()
 {
+    freopen("input1.txt", "r", stdin);
     const int n = 9;
-    std::vector<std::vector<int>> a(n, std::vector<int>(n));
-    for (int i = 0; i < n; i++)
+    int test_num = 1;
+    int first_val;
+    while (std::cin >> first_val)
     {
-        for (int j = 0; j < n; j++)
+        std::cout << "    Тест " << test_num++ << "    " << std::endl;
+        std::vector<std::vector<int>> a(n, std::vector<int>(n));
+        a[0][0] = first_val;
+        for (int i = 0; i < n; i++)
         {
-            std::cin >> a[i][j];
-        }
-    }
-    int sum = 0;
-    std::vector<std::vector<int>>::iterator it1;
-    std::vector<int>::iterator it2;
-    for (it1 = a.begin(); it1 != a.end(); it1++)
-    {
-        int i = it1 - a.begin();
-        for (it2 = (*it1).begin(); it2 != (*it1).end(); it2++)
-        {
-            int j = it2 - (*it1).begin();
-
-            if ((i <= j && i + j <= n - 1) || (i >= j && i + j >= n - 1))
+            for (int j = 0; j < n; j++)
             {
-                sum += *it2;
+                if (i == 0 && j == 0) continue; // уже считали
+                std::cin >> a[i][j];
             }
         }
+        int sum = 0;
+        std::vector<std::vector<int>>::iterator it1;
+        std::vector<int>::iterator it2;
+        for (it1 = a.begin(); it1 != a.end(); it1++)
+        {
+            int i = it1 - a.begin();
+            for (it2 = (*it1).begin(); it2 != (*it1).end(); it2++)
+            {
+                int j = it2 - (*it1).begin();
+
+                if ((i <= j && i + j <= n - 1) || (i >= j && i + j >= n - 1))
+                {
+                    sum += *it2;
+                }
+            }
+        }
+        std::cout << sum << std::endl << std::endl;
     }
-    std::cout << sum << std::endl;
 }

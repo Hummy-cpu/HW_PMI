@@ -1,0 +1,54 @@
+#include <iostream>
+#include <vector>
+
+int main()
+{
+    int m, n;
+    std::cin >> m >> n;
+    std::vector<std::vector<int>> a(m, std::vector<int>(n));
+    for (int i = 0; i < m; i++)
+    {
+        for (int j = 0; j < n; j++)
+        {
+            std::cin >> a[i][j];
+        }
+    }
+    // "туда"
+    std::vector<int> b(m * n);
+    std::vector<std::vector<int>>::iterator it1;
+    std::vector<int>::iterator it2;
+    for (it1 = a.begin(); it1 != a.end(); it1++)
+    {
+        int i = it1 - a.begin();
+        for (it2 = (*it1).begin(); it2 != (*it1).end(); it2++)
+        {
+            int j = it2 - (*it1).begin();
+            int k = i * n + j;
+            b[k] = *it2;
+        }
+    }
+    for (int k = 0; k < m * n; k++)
+    {
+        std::cout << b[k] << " ";
+    }
+    std::cout << std::endl;
+    // "обратно"
+    std::vector<std::vector<int>> a2(m, std::vector<int>(n));
+    std::vector<int>::iterator it;
+
+    for (it = b.begin(); it != b.end(); it++)
+    {
+        int k = it - b.begin();
+        int i = k / n;
+        int j = k % n;
+        a2[i][j] = *it;
+    }
+    for (int i = 0; i < m; i++)
+    {
+        for (int j = 0; j < n; j++)
+        {
+            std::cout << a2[i][j] << " ";
+        }
+        std::cout << std::endl;
+    }
+}

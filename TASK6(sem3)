@@ -1,0 +1,50 @@
+#include <iostream>
+#include <vector>
+#include <algorithm>
+struct Point
+{
+    int x;
+    int y;
+};
+int halfPlane(Point p)
+{
+    if (p.x < 0 || (p.x == 0 && p.y > 0))
+    {
+        return 1;
+    }
+    return 2;
+}
+bool cmp(Point a, Point b)
+{
+    int d1 = a.x * a.x + a.y * a.y;
+    int d2 = b.x * b.x + b.y * b.y;
+    // 1. Сначала сравниваем по расстоянию от начала координат
+    if (d1 != d2)
+    {
+        return d1 < d2;
+    }
+    // 2. Если на одной окружности — сравниваем полуплоскости
+    int h1 = halfPlane(a);
+    int h2 = halfPlane(b);
+    if (h1 != h2)
+    {
+        return h1 < h2;
+    }
+    // 3. Внутри одной полуплоскости сортируем против часовой стрелки через векторное произведение
+    return (a.x * b.y - a.y * b.x) > 0;
+}
+int main()
+{
+    int n;
+    std::cin >> n;
+    std::vector<Point> a(n);
+    for (int i = 0; i < n; i++)
+    {
+        std::cin >> a[i].x >> a[i].y;
+    }
+    std::sort(a.begin(), a.end(), cmp);
+    for (int i = 0; i < n; i++)
+    {
+        std::cout << a[i].x << " " << a[i].y << std::endl;
+    }
+}

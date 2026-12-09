@@ -1,0 +1,206 @@
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+
+typedef struct link {
+    int id;
+    struct link *next;
+} list;
+
+// Вставить в начало
+void push(list *&L, int x)
+{
+    list *p = new list;
+    (*p).id = x;
+    (*p).next = L;
+    L = p;
+}
+
+// Вывод на печать
+void print(list *L)
+{
+    list *p = L;
+    while (p != nullptr)
+    {
+        std::cout << (*p).id << " ";
+        p = (*p).next;
+    }
+    std::cout << std::endl;
+}
+
+// Вставка ДО заданного элемента
+void pushBefore(list *&L, int target, int x)
+{
+    if (L == nullptr)
+    {
+        return;
+    }
+    if ((*L).id == target)
+    {
+        push(L, x);
+        return;
+    }
+    list *p = L;
+    while ((*p).next != nullptr && (*(*p).next).id != target)
+    {
+        p = (*p).next;
+    }
+    if ((*p).next != nullptr)
+    {
+        list *q = new list;
+        (*q).id = x;
+        (*q).next = (*p).next;
+        (*p).next = q;
+    }
+}
+
+// Вставка ПОСЛЕ заданного элемента
+void pushAfter(list *L, int target, int x)
+{
+    list *p = L;
+    while (p != nullptr && (*p).id != target)
+    {
+        p = (*p).next;
+    }
+    if (p != nullptr)
+    {
+        list *q = new list;
+        (*q).id = x;
+        (*q).next = (*p).next;
+        (*p).next = q;
+    }
+}
+
+// Вставка в хвост
+void pushBack(list *&L, int x)
+{
+    if (L == nullptr)
+    {
+        push(L, x);
+        return;
+    }
+    list *p = L;
+    while ((*p).next != nullptr)
+    {
+        p = (*p).next;
+    }
+    list *q = new list;
+    (*q).id = x;
+    (*q).next = nullptr;
+    (*p).next = q;
+}
+
+// Удалить первый элемент
+int pop(list *&L)
+{
+    if (L == nullptr)
+    {
+        return -1;
+    }
+    list *p = L;
+    int x = (*p).id;
+    L = (*L).next;
+    delete p;
+    return x;
+}
+
+// Удалить последний элемент
+void popBack(list *&L)
+{
+    if (L == nullptr)
+    {
+        return;
+    }
+    if ((*L).next == nullptr)
+    {
+        delete L;
+        L = nullptr;
+        return;
+    }
+    list *p = L;
+    while ((*(*p).next).next != nullptr)
+    {
+        p = (*p).next;
+    }
+    delete (*p).next;
+    (*p).next = nullptr;
+}
+
+// Удалить заданный элемент
+void delElem(list *&L, int target)
+{
+    if (L == nullptr)
+    {
+        return;
+    }
+    if ((*L).id == target)
+    {
+        pop(L);
+        return;
+    }
+    list *p = L;
+    while ((*p).next != nullptr && (*(*p).next).id != target)
+    {
+        p = (*p).next;
+    }
+    if ((*p).next != nullptr)
+    {
+        list *q = (*p).next;
+        (*p).next = (*q).next;
+        delete q;
+    }
+}
+
+// Индивидуальное задание: сумма чётных элементов
+int sumEven(list *L)
+{
+    int s = 0;
+    list *p = L;
+    while (p != nullptr)
+    {
+        if ((*p).id % 2 == 0)
+        {
+            s = s + (*p).id;
+        }
+        p = (*p).next;
+    }
+    return s;
+}
+
+int main()
+{
+    srand(time(nullptr));
+    list *L = nullptr;
+
+    // Список из 7 случайных элементов
+    for (int i = 0; i < 7; i++)
+    {
+        push(L, 1 + rand() % 50);
+    }
+    print(L);
+
+    // Проверка всех функций по очереди
+    push(L, 100);
+    print(L);
+
+    pushBack(L, 200);
+    print(L);
+
+    pushBefore(L, 200, 150);
+    print(L);
+
+    pushAfter(L, 100, 111);
+    print(L);
+
+    int first = pop(L);
+    std::cout << first << std::endl;
+    print(L);
+
+    popBack(L);
+    print(L);
+
+    delElem(L, 150);
+    print(L);
+
+    std::cout << sumEven(L) << std::endl;
+}
